@@ -111,6 +111,10 @@ body {
   margin: 0 auto;
 }
 
+#main-content:focus {
+  outline: none;
+}
+
 /* Utility icons */
 .icon {
   height: var(--size-icon);

@@ -5,6 +5,7 @@ import Silhouette from "../components/text-art/Silhouette.astro";
 import Header from "../components/site/Header.astro";
 import Footer from "../components/site/Footer.astro";
 import EmailLink from "../components/site/EmailLink.astro";
+import SkipLink from "../components/site/SkipLink.astro";
 import Line from "../components/text-art/BinaryLine.astro"
 
 const title = "Home | Logan Waters";
@@ -65,9 +66,10 @@ const socialImageUrl = new URL("/android-chrome-512x512.png", siteUrl).href;
 </head>
 
 <body>
-  <main class="site">
+  <SkipLink />
+  <Header />
 
-    <Header />
+  <main class="site" id="main-content" tabindex="-1">
 
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro-copy">

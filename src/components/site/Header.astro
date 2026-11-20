@@ -48,15 +48,17 @@ import EmailLink from "./EmailLink.astro";
   .site-header {
     position: relative;
     z-index: 1;
-    left: 50%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2xl);
-    width: min(125%, calc(100vw - var(--space-site-gutter)));
+    width: min(
+      calc(var(--site-width) * 1.25),
+      calc(100vw - var(--space-site-gutter))
+    );
+    margin: 0 auto;
     padding: var(--space-2xl) 0;
     border-bottom: 1px solid var(--border-color);
-    transform: translateX(-50%);
   }
 
   /* Header actions */
