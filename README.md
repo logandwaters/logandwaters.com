@@ -1,5 +1,3 @@
-![Header](public/assets/brand/readme-header.png)
-
 # The Personal Site of Logan Waters
 
 The source for [logandwaters.com](https://logandwaters.com), my personal site and portfolio.
