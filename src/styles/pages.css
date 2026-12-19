@@ -21,6 +21,7 @@
 
 /* Links and interactive controls */
 .link:link {
+  display: inline-block;
   color: var(--link-color);
   text-decoration: underline;
   text-underline-offset: var(--text-underline-offset);
@@ -29,6 +30,7 @@
 .link:hover {
   color: var(--link-color);
   text-decoration: underline;
+  transform: translateY(var(--hover-lift));
 }
 
 .link:visited {
@@ -179,6 +181,10 @@ p {
   margin-top: var(--space-lg);
 }
 
+#about-reading-rest > .body-copy:first-child {
+  margin-top: var(--space-lg);
+}
+
 /* Project list and details */
 .project summary {
   display: flex;
@@ -302,7 +308,7 @@ p {
 .badges {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: 6px;
 }
 
 .badges img {

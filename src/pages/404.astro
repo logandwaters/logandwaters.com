@@ -1,0 +1,130 @@
+---
+import "../styles/global.css";
+import "../styles/pages.css";
+import Header from "../components/site/Header.astro";
+import Footer from "../components/site/Footer.astro";
+import SkipLink from "../components/site/SkipLink.astro";
+import NotFoundArt from "../components/text-art/NotFoundArt.astro";
+
+const title = "Page Not Found | Logan Waters";
+const description = "The page you are looking for could not be found.";
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+  <meta name="robots" content="noindex">
+
+  <title>{title}</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+
+<body>
+  <SkipLink />
+  <Header />
+
+  <main class="site" id="main-content" tabindex="-1">
+    <section class="not-found" aria-labelledby="not-found-title">
+      <div class="not-found-copy">
+        <p class="eyebrow">Error <span aria-hidden="true">/</span> Page not found</p>
+        <div class="not-found-art-wrap">
+          <NotFoundArt />
+        </div>
+        <h1 id="not-found-title">This resource is unavailable.</h1>
+        <p class="lead">The address may be incorrect, or the page may have moved.</p>
+        <a class="not-found-home" href="/">
+          Return to the homepage
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</body>
+</html>
+
+<style>
+  .not-found {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: var(--space-2xl);
+    min-height: 72vh;
+    min-height: 72svh;
+    padding: var(--space-intro-top) 0 var(--space-intro-bottom);
+    border: 0;
+  }
+
+  .not-found-copy {
+    text-align: center;
+  }
+
+  .not-found-copy .eyebrow {
+    margin-bottom: var(--space-lg);
+  }
+
+  .not-found-copy h1 {
+    margin-inline: auto;
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+  }
+
+  .not-found-copy .lead {
+    margin: var(--space-lg) auto 0;
+  }
+
+  .not-found-home {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-2xl);
+    padding: var(--space-md) var(--space-xl);
+    border: 1px solid var(--primary-color);
+    color: var(--link-color);
+    font-family: var(--font-family-meta);
+    font-size: var(--font-size-meta);
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .not-found-home:hover {
+    background-color: var(--primary-color);
+    color: var(--background);
+  }
+
+  .not-found-home span {
+    transition: transform var(--transition-fast);
+  }
+
+  .not-found-home:hover span {
+    transform: translateX(3px);
+  }
+
+  .not-found-art-wrap {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding-block: var(--space-4xl);
+  }
+
+  @media (max-width: 700px) {
+    .not-found {
+      min-height: auto;
+      gap: var(--space-2xl);
+      padding: var(--space-3xl) 0 var(--space-4xl);
+    }
+
+    .not-found-art-wrap {
+      padding-bottom: var(--space-xl);
+    }
+  }
+</style>
