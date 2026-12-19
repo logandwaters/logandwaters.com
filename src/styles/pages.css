@@ -67,9 +67,42 @@
   color: var(--interact-color-hover);
 }
 
-#encryption-continuation:not([hidden]) {
-  display: block;
+.encryption-trigger {
+  display: inline-flex;
+  margin-left: var(--space-xs);
+  padding: var(--space-xs);
+  vertical-align: middle;
+}
+
+.encryption-trigger[aria-expanded="true"] {
+  color: var(--primary-color);
+}
+
+.list .encryption-continuation:not([hidden]) {
   margin-top: var(--space-sm);
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--primary-color);
+  animation: encryption-reveal 200ms ease-out;
+}
+
+@keyframes encryption-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fingerprint-icon {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  background-color: currentColor;
+  -webkit-mask: url("/assets/icons/fingerprint.svg") center / contain no-repeat;
+  mask: url("/assets/icons/fingerprint.svg") center / contain no-repeat;
 }
 
 /* Typography */
@@ -181,7 +214,71 @@ p {
   margin-top: var(--space-lg);
 }
 
-#about-reading-rest > .body-copy:first-child {
+.about-reading {
+  max-width: var(--measure-copy);
+}
+
+.about-reading-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-sm);
+  margin-top: var(--space-xl);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--interact-color);
+  cursor: pointer;
+  font-family: var(--font-family-meta);
+  font-size: var(--font-size-meta);
+  list-style: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.about-reading-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.about-reading-toggle:hover {
+  background-color: var(--background);
+  color: var(--interact-color-hover);
+}
+
+.about-reading-toggle:focus-visible {
+  outline: var(--focus-outline-width) solid var(--interact-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.about-reading-label-open,
+.about-reading[open] .about-reading-label-closed {
+  display: none;
+}
+
+.about-reading[open] .about-reading-label-open {
+  display: inline;
+}
+
+.about-reading-chevron {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.about-reading[open] .about-reading-chevron {
+  transform: rotate(225deg);
+}
+
+.about-reading-content {
+  padding-top: var(--space-md);
+}
+
+.about-reading-content > .body-copy:first-child {
   margin-top: var(--space-lg);
 }
 

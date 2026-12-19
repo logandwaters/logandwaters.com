@@ -1,0 +1,176 @@
+---
+import publicKey from "../../public/pgp-keys/logandwaters-b13152902a3c0c3a2fafd8e355798c3849fa7f0c.asc?raw";
+import "../styles/global.css";
+import "../styles/pages.css";
+import Header from "../components/site/Header.astro";
+import Footer from "../components/site/Footer.astro";
+import SkipLink from "../components/site/SkipLink.astro";
+import Line from "../components/text-art/BinaryLine.astro";
+
+const title = "OpenPGP Public Key | Logan Waters";
+const description = "Logan Waters' OpenPGP public key and fingerprint.";
+const siteUrl = Astro.site;
+
+if (!siteUrl) {
+  throw new Error("Astro site URL must be configured for canonical metadata.");
+}
+
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const socialImageUrl = new URL("/android-chrome-512x512.png", siteUrl).href;
+const keyPath = "/pgp-keys/logandwaters-b13152902a3c0c3a2fafd8e355798c3849fa7f0c.asc";
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+
+  <title>{title}</title>
+  <link rel="canonical" href={canonicalUrl}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Logan Waters">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:image" content={socialImageUrl}>
+  <meta property="og:image:alt" content="Logan Waters monogram">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={socialImageUrl}>
+  <meta name="twitter:image:alt" content="Logan Waters monogram">
+
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <script>
+    const copyButton = document.getElementById("copy-public-key");
+    const key = document.getElementById("public-key");
+    const status = document.getElementById("copy-status");
+
+    if (!copyButton || !key || !status) {
+      throw new Error("Public key copy elements not found.");
+    }
+
+    copyButton.hidden = false;
+    copyButton.addEventListener("click", async () => {
+      try {
+        const keyText = key.textContent;
+        if (!keyText) {
+          throw new Error("Public key text is empty.");
+        }
+        await navigator.clipboard.writeText(keyText);
+        status.textContent = "Public key copied.";
+      } catch {
+        status.textContent = "Could not copy the key. Select the text or download it instead.";
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <SkipLink />
+  <Header />
+
+  <main class="site" id="main-content" tabindex="-1">
+    <section class="section pgp-page">
+      <div class="section-heading-alt">
+        <h1>OpenPGP Public Key</h1>
+        <p>Cryptographic identity and public key information.</p>
+        <Line />
+      </div>
+
+      <div class="list pgp-list">
+        <section aria-labelledby="identity-title">
+          <h2 id="identity-title">Identity</h2>
+          <p>Logan Waters</p>
+          <p>Key user ID: <code>me@logandwaters.com</code></p>
+          <h3>Key fingerprint</h3>
+          <p><code class="fingerprint">B131 5290 2A3C 0C3A 2FAF D8E3 5579 8C38 49FA 7F0C</code></p>
+          <p class="meta-text">Verify the fingerprint through a secondary trusted channel before relying on this key.</p>
+        </section>
+
+        <section aria-labelledby="key-title">
+          <h2 id="key-title">Public key</h2>
+          <p>ASCII-armored OpenPGP public key</p>
+          <pre id="public-key" tabindex="0"><code>{publicKey.trim()}</code></pre>
+          <div class="key-actions">
+            <a class="link" href={keyPath} download>Download .asc</a>
+            <button id="copy-public-key" class="trigger" type="button" hidden>Copy public key</button>
+          </div>
+          <p id="copy-status" class="meta-text" role="status"></p>
+        </section>
+
+        <section aria-labelledby="uses-title">
+          <h2 id="uses-title">Intended uses</h2>
+          <ul>
+            <li>Encrypted communications</li>
+            <li>Signature verification</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</body>
+</html>
+
+<style>
+  .pgp-page {
+    border-top: 0;
+  }
+
+  .pgp-page .eyebrow {
+    margin-bottom: 0;
+  }
+
+  .pgp-list > section {
+    min-width: 0;
+  }
+
+  .pgp-list > section + section {
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .pgp-list h3 {
+    margin-top: var(--space-lg);
+  }
+
+  .pgp-list code {
+    font-family: var(--font-family-meta);
+    font-size: var(--font-size-meta);
+  }
+
+  .fingerprint {
+    overflow-wrap: anywhere;
+    color: var(--title-text-color);
+  }
+
+  pre {
+    max-width: var(--measure-copy);
+    overflow-x: auto;
+    margin: var(--space-lg) 0;
+    padding: var(--space-lg);
+    border: 1px solid var(--border-color);
+    color: var(--body-text-color);
+    line-height: var(--line-height-project-details);
+  }
+
+  .key-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+  }
+
+  ul {
+    margin: var(--space-sm) 0 0;
+    padding-left: var(--space-xl);
+  }
+</style>

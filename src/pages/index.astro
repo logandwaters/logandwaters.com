@@ -78,11 +78,12 @@ const socialImageUrl = new URL("/android-chrome-512x512.png", siteUrl).href;
           <p class="eyebrow">Hello.</p>
           <h1 id="intro-title">I'm Logan.</h1>
           <p class="lead">
-            Coming from a business background, I’m working my way into web development & design. I learn by doing, figure things out through experience, and enjoy getting into the technical details.
+            Coming from a business background, I’m working my way into web development & design. 
+            I enjoy <strong>building simple, fast and focused web apps & sites</strong>, combining high-performance, static-first architecture with intuitive interfaces and thoughtful, distinctive design.
           </p>
           <p class="lead">
-            I like building simple, user-focused tools & systems, with a focus on high-performance, static-first architectures for web apps & sites.
-            Outside of that, I’m constantly digging deeper into infrastructure and exploring whatever else catches my interest.
+            I learn by doing, figure things out through experience, and like getting technical. 
+            Take a look at what I'm <a class="link" href="#currently">currently</a> working on or explore some of my <a class="link" href="#projects">projects</a>.
           </p>
         </div>
       </div>
@@ -212,37 +213,33 @@ const socialImageUrl = new URL("/android-chrome-512x512.png", siteUrl).href;
       </div>
 
       <p class="body-copy">
-        I've always enjoyed building things and exploring creative projects.
-        My introduction to web development came in 2018, when I built my first website for a high-school project simply because I wanted to approach it differently. 
-        Later that year, I rebuilt my dad's small business website, mostly just to see if I could. It was a simple project, but it sparked an interest that stuck.
+        My introduction to web development came in 2018, when I built my first site for a high school project, using the web to make my work more engaging and interactive.
+        Later that year, I rebuilt my father's small business website just for fun. It was a simple project, and the work was rough around the edges, but it sparked an interest that stuck.
+        Over the following years, I built websites for friends, university projects, personal experiments, and small businesses. Most of my early work was done with visual website builders,
+        which gave me room to experiment with layouts and design. With each project, my designs became cleaner, and I kept pushing myself to see what else I could create.
       </p>
 
-      <div style="margin: 22px 0;">
-        <Line />
-      </div>
+      <details class="about-reading">
+        <summary class="about-reading-toggle">
+          <span class="about-reading-label about-reading-label-closed">Continue reading</span>
+          <span class="about-reading-label about-reading-label-open">Show less</span>
+          <span class="about-reading-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="about-reading-content">
+          <p class="body-copy">
+            Eventually, that curiosity grew into an interest in building more capable websites and understanding how they worked behind the scenes.
+            While pursuing a degree in business, I started experimenting with server software, self-hosting services and managing my own infrastructure,
+            which became a turning point for me. I spent the next few years learning Linux, Docker, Nginx, and Cloudflare networking. The more I learned,
+            the closer I got to programming and the more interested I became in the technologies and systems behind the software I used every day.
+          </p>
 
-      <p class="body-copy">
-        Over the following years, I built websites for school projects, small businesses, friends, and personal projects.
-        Most of my early work used visual website builders, giving me room to experiment with layouts and design.
-        With each project, I became more interested in what I could create and how I could improve it.
-        Eventually, that curiosity grew into an interest in building more capable websites and understanding how they worked behind the scenes.
-      </p>
-
-      <p class="body-copy">
-        While pursuing a business degree at university, I started experimenting with server software and building my own homelab.
-        This became a major turning point for me. Self-hosting services and learning to manage my own infrastructure opened up a much deeper side of technology,
-        sparking an interest in programming and understanding the systems behind the software I used.
-      </p>
-
-      <div style="margin: 22px 0;">
-        <Line />
-      </div>
-
-      <p class="body-copy">
-        Over the last couple of years, I've focused on teaching myself programming and the core web technologies through personal projects, experimentation,
-        and plenty of trial and error. Alongside that, I've been developing my eye for design, particularly the intersection of technical aesthetics and thoughtful visual design.
-        Looking ahead, I hope to contribute more to the open-source community and take on freelance web design and development projects.
-      </p>
+          <p class="body-copy">
+            I've spent the last couple of years teaching myself programming and the core technologies behind the web through personal projects, experimentation,
+            and a lot of trial and error. Along the way, I've continued developing my approach to visual design and have worked to refine my own methods and style.
+            Looking ahead, I'd like to contribute more to the open-source community and take on more advanced personal and freelance projects.
+          </p>
+        </div>
+      </details>
     </section>
 
     <section class="section" id="tech-stack" aria-labelledby="stack-title">
@@ -304,16 +301,14 @@ const socialImageUrl = new URL("/android-chrome-512x512.png", siteUrl).href;
 
         <div>
           <h3>Email</h3>
-          <p>The best way to reach me is by email at <EmailLink class="interact" user="hello" domain="logandwaters.com" />.</p>
-          <p class="meta-text">
-            <button id="encryption-trigger" class="trigger" type="button" aria-expanded="false" aria-controls="encryption-continuation">Prefer encrypted communication?</button>
-            <span id="encryption-continuation" hidden> You can use my OpenPGP public key to send me an end-to-end encrypted email. <a
-              class="link"
-              style="text-decoration: none;"
-              href="/pgp-keys/logandwaters-b13152902a3c0c3a2fafd8e355798c3849fa7f0c.asc"
-              title="Download my OpenPGP public key"
-              download
-            >[ Download OpenPGP Public Key ]</a></span>
+          <p>
+            The best way to reach me is by email at <EmailLink class="interact" user="me" domain="logandwaters.com" />
+            <button id="encryption-trigger" class="trigger encryption-trigger" type="button" aria-label="Encrypted communication" aria-expanded="false" aria-controls="encryption-continuation">
+              <span class="fingerprint-icon" aria-hidden="true"></span>
+            </button>
+          </p>
+          <p id="encryption-continuation" class="meta-text encryption-continuation" hidden>
+            Prefer encrypted communication? Find my public key and fingerprint on the <a class="link" href="/pgp">OpenPGP page</a>.
           </p>
         </div>
 
